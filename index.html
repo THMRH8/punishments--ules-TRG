@@ -1,7 +1,6 @@
 <!--
   © 2026 TG| ThMrH [250] — Triggers / TRG
   جميع الحقوق محفوظة لـ TG| ThMrH [250]
-  تم إنشاء الموقع بواسطة TG| ThMrH [250]
 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="dark">
@@ -1046,7 +1045,7 @@
 </head>
 <body>
   <div id="topCopyrightBar" style="background:#050806;border-bottom:1px solid var(--accent-border);color:var(--accent-300);font-size:12px;font-weight:800;padding:6px 16px;text-align:center">
-    <span id="topRightsText">© 2026 TG| ThMrH [250] — جميع الحقوق محفوظة</span> • <span id="topBuiltByText">تم إنشاء الموقع بواسطة Gemini</span>
+    <span id="topRightsText">© 2026 TG| ThMrH [250] — جميع الحقوق محفوظة</span>
   </div>
 
   <header class="site-header">
@@ -1256,7 +1255,7 @@
   <footer class="site-footer">
     <div class="container footer-inner" style="flex-wrap:wrap;gap:10px">
       <span id="footerBrand" class="accent-text" style="font-weight:800">Triggers / TRG • TG| ThMrH [250]</span>
-      <span id="footerRights" style="color:#f1f5f9;font-weight:800">© 2026 TG| ThMrH [250] — جميع الحقوق محفوظة • تم إنشاء الموقع بواسطة Gemini</span>
+      <span id="footerRights" style="color:#f1f5f9;font-weight:800">© 2026 TG| ThMrH [250] — جميع الحقوق محفوظة</span>
       <span>يتم حفظ الهوية واللون والخطوط والرتب والمخالفات تلقائياً في المتصفح</span>
     </div>
   </footer>
@@ -1665,9 +1664,8 @@
       setText('heroPortalTitle', profileData.portalTitle || '');
       const ownerLabel = profileData.ownerName || profileData.displayName || 'TG| ThMrH [250]';
       setText('footerBrand', `${profileData.brandName || 'Triggers'} / ${profileData.tag || 'TRG'} • ${profileData.displayName || ''}`);
-      setText('footerRights', `© 2026 ${ownerLabel} — جميع الحقوق محفوظة • تم إنشاء الموقع بواسطة Gemini`);
+      setText('footerRights', `© 2026 ${ownerLabel} — جميع الحقوق محفوظة`);
       setText('topRightsText', `© 2026 ${ownerLabel} — جميع الحقوق محفوظة`);
-      setText('topBuiltByText', 'تم إنشاء الموقع بواسطة Gemini');
 
       const roles = Array.isArray(profileData.roles) ? profileData.roles : [];
       setHtml('rolesContainer', roles.map(role => {
