@@ -8,6 +8,8 @@
   <link rel="shortcut icon" type="image/webp" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
   <link rel="apple-touch-icon" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
 
+  <link id="dynamicFontStylesheet" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" />
+
   <style>
     :root {
       --accent-500: #22c55e;
@@ -16,6 +18,9 @@
       --accent-soft: rgba(34, 197, 94, 0.16);
       --accent-border: rgba(74, 222, 128, 0.42);
       --accent-glow: rgba(34, 197, 94, 0.35);
+      --ui-font: 'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      --mono-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-scale: 1;
     }
 
     *, *::before, *::after {
@@ -24,6 +29,7 @@
 
     html {
       scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
     }
 
     body {
@@ -33,7 +39,7 @@
       flex-direction: column;
       background-color: #050806;
       color: #f1f5f9;
-      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      font-family: var(--ui-font);
       background-image:
         radial-gradient(circle at 82% 10%, var(--accent-soft) 0%, transparent 45%),
         radial-gradient(circle at 14% 55%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
@@ -47,11 +53,11 @@
     }
 
     .font-mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--mono-font);
     }
 
     .font-cairo {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-family: var(--ui-font);
     }
 
     .trg-slash-bar {
@@ -968,6 +974,41 @@
       cursor: not-allowed;
     }
 
+    .font-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .font-preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .font-preset-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background-color: #0f1a14;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.15s ease;
+    }
+
+    .font-preset-btn:hover {
+      background-color: #1d3126;
+      border-color: var(--accent-border);
+    }
+
+    .font-preset-btn.active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-400);
+      color: var(--accent-300);
+    }
+
     .toast-area {
       position: fixed;
       bottom: 20px;
@@ -1036,7 +1077,7 @@
 
         <div class="header-actions">
           <button type="button" onclick="openCustomizeModal()" class="action-btn action-btn-ghost accent-text-light">
-            <span>🎨 تعديل الهوية واللون والرتب</span>
+            <span>🎨 تعديل الهوية واللون والخطوط والرتب</span>
           </button>
 
           <button type="button" onclick="openAddModal()" class="action-btn accent-btn">
@@ -1207,14 +1248,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span id="footerBrand" class="accent-text" style="font-weight:800">Triggers / TRG • TG| ThMrH [250]</span>
-      <span>يتم حفظ الهوية واللون والرتب والمخالفات تلقائياً في المتصفح</span>
+      <span>يتم حفظ الهوية واللون والخطوط والرتب والمخالفات تلقائياً في المتصفح</span>
     </div>
   </footer>
 
   <div id="customizeModal" class="modal-backdrop">
     <div class="modal-card modal-card-lg">
       <div class="modal-header">
-        <h2 class="modal-title font-cairo">تعديل الهوية واللون والرتب</h2>
+        <h2 class="modal-title font-cairo">تعديل الهوية واللون والخطوط والرتب</h2>
         <button type="button" onclick="closeCustomizeModal()" class="modal-close">✕</button>
       </div>
 
@@ -1270,8 +1311,36 @@
         </div>
 
         <div style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.1)">
+          <h3 class="font-cairo accent-text" style="font-size:14px;font-weight:900;margin:0 0 12px">3. الخطوط وحجم النصوص</h3>
+          <div id="fontPresetGrid" class="font-preset-grid">
+            <button type="button" data-font="'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', system-ui, sans-serif" onclick="selectFontPreset(this.dataset.font)" class="font-preset-btn" style="font-family:'Cairo', 'Tajawal', sans-serif">خليط: Cairo + Tajawal + IBM</button>
+            <button type="button" data-font="'Cairo', 'Tajawal', system-ui, sans-serif" onclick="selectFontPreset(this.dataset.font)" class="font-preset-btn" style="font-family:'Cairo',sans-serif">Cairo (كايرو)</button>
+            <button type="button" data-font="'Tajawal', 'Cairo', system-ui, sans-serif" onclick="selectFontPreset(this.dataset.font)" class="font-preset-btn" style="font-family:'Tajawal',sans-serif">Tajawal (تجوال)</button>
+            <button type="button" data-font="'IBM Plex Sans Arabic', 'Cairo', sans-serif" onclick="selectFontPreset(this.dataset.font)" class="font-preset-btn" style="font-family:'IBM Plex Sans Arabic',sans-serif">IBM Plex Arabic</button>
+            <button type="button" data-font="'Almarai', 'Cairo', sans-serif" onclick="selectFontPreset(this.dataset.font)" class="font-preset-btn" style="font-family:'Almarai',sans-serif">Almarai (المراعي)</button>
+            <button type="button" data-font="'Noto Kufi Arabic', 'Cairo', sans-serif" onclick="selectFontPreset(this.dataset.font)" class="font-preset-btn" style="font-family:'Noto Kufi Arabic',sans-serif">Noto Kufi (كوفي)</button>
+            <button type="button" data-font="'Readex Pro', 'Cairo', sans-serif" onclick="selectFontPreset(this.dataset.font)" class="font-preset-btn" style="font-family:'Readex Pro',sans-serif">Readex Pro</button>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="custFontFamily" class="field-label">اسم الخط الأساسي (أو خط مخصص)</label>
+              <input type="text" id="custFontFamily" placeholder="مثال: 'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', sans-serif" class="input-control" />
+            </div>
+            <div>
+              <label for="custMonoFont" class="field-label">خط الأرقام والرموز (Monospace)</label>
+              <input type="text" id="custMonoFont" placeholder="مثال: JetBrains Mono, monospace" class="input-control font-mono" />
+            </div>
+            <div class="span-2">
+              <label for="custFontScale" class="field-label">مقياس حجم الخط: <span id="fontScaleLabel" class="accent-text font-mono">100%</span></label>
+              <input type="range" id="custFontScale" min="85" max="125" step="5" value="100" oninput="previewFontScale(this.value)" style="width:100%;accent-color:var(--accent-500);cursor:pointer" />
+            </div>
+          </div>
+        </div>
+
+        <div style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.1)">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-            <h3 class="font-cairo accent-text" style="font-size:14px;font-weight:900;margin:0">3. الرتب</h3>
+            <h3 class="font-cairo accent-text" style="font-size:14px;font-weight:900;margin:0">4. الرتب</h3>
             <button type="button" onclick="addRoleRow()" class="action-btn accent-btn" style="padding:6px 12px;font-size:12px">+ إضافة رتبة</button>
           </div>
           <div id="rolesEditorList" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -1279,7 +1348,7 @@
 
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1)">
           <button type="button" onclick="resetProfileDefaults()" class="action-btn action-btn-ghost" style="font-size:12px">
-            استعادة الهوية واللون والرتب
+            استعادة الهوية واللون والخطوط والرتب
           </button>
           <div style="display:flex;align-items:center;gap:8px">
             <button type="button" onclick="closeCustomizeModal()" class="action-btn action-btn-ghost">إلغاء</button>
@@ -1360,6 +1429,8 @@
 
   <script>
     const ORIGINAL_AVATAR = 'https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024';
+    const DEFAULT_FONT_FAMILY = "'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif";
+    const DEFAULT_MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
     const INITIAL_PROFILE = {
       displayName: 'TG| ThMrH [250]',
@@ -1370,6 +1441,9 @@
       portalTitle: '— بوابة المحاسبات الإدارية',
       avatar: ORIGINAL_AVATAR,
       accentHex: '#22c55e',
+      fontFamily: DEFAULT_FONT_FAMILY,
+      monoFont: DEFAULT_MONO_FONT,
+      fontScale: 100,
       roles: [
         { name: 'TG| Senior Mod', color: '#3b82f6', icon: '' },
         { name: 'TG| Management', color: '#38bdf8', icon: '🌿' },
@@ -1433,8 +1507,8 @@
       { id: 23, title: "سب دوله", category: "general", punishmentType: "escalate", minutes: 0, mute: "", note: "يتحول إلى مسؤولين ألباند" },
     ];
 
-    const RULES_STORAGE_KEY = 'trg_thmrh_punishments_rules_v7';
-    const PROFILE_STORAGE_KEY = 'trg_thmrh_profile_v7';
+    const RULES_STORAGE_KEY = 'trg_thmrh_punishments_rules_v10';
+    const PROFILE_STORAGE_KEY = 'trg_thmrh_profile_v10';
     const memoryStore = {};
 
     function cloneData(obj) {
@@ -1494,8 +1568,68 @@
       root.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.35)`);
     }
 
+    function extractPrimaryFontName(fontCss) {
+      if (!fontCss) return 'Cairo';
+      const first = String(fontCss).split(',')[0].replace(/['"]/g, '').trim();
+      return first || 'Cairo';
+    }
+
+    function ensureGoogleFontLoaded(fontCss) {
+      const primary = extractPrimaryFontName(fontCss);
+      const systemFonts = ['system-ui', '-apple-system', 'sans-serif', 'serif', 'monospace', 'ui-monospace', 'sfmono-regular', 'menlo'];
+      if (systemFonts.includes(primary.toLowerCase())) return;
+      const linkEl = document.getElementById('dynamicFontStylesheet');
+      const familyParam = encodeURIComponent(primary) + ':wght@400;500;600;700;800;900';
+      const baseHref = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Almarai:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Readex+Pro:wght@400;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap';
+      if (linkEl && !baseHref.includes(encodeURIComponent(primary))) {
+        linkEl.href = `https://fonts.googleapis.com/css2?family=${familyParam}&display=swap`;
+      } else if (linkEl && linkEl.href !== baseHref) {
+        linkEl.href = baseHref;
+      }
+    }
+
+    function applyTypography(fontFamily, monoFont, fontScale) {
+      const uiFont = (fontFamily && String(fontFamily).trim()) || DEFAULT_FONT_FAMILY;
+      const mono = (monoFont && String(monoFont).trim()) || DEFAULT_MONO_FONT;
+      const scaleNum = Math.min(125, Math.max(85, Number(fontScale) || 100));
+      ensureGoogleFontLoaded(uiFont);
+      document.documentElement.style.setProperty('--ui-font', uiFont);
+      document.documentElement.style.setProperty('--mono-font', mono);
+      document.documentElement.style.setProperty('--font-scale', String(scaleNum / 100));
+      setText('fontScaleLabel', `${scaleNum}%`);
+      highlightActiveFontPreset(uiFont);
+    }
+
+    function highlightActiveFontPreset(currentFont) {
+      const normalized = String(currentFont || '').trim().toLowerCase();
+      document.querySelectorAll('#fontPresetGrid .font-preset-btn').forEach(btn => {
+        const presetVal = String(btn.dataset.font || '').trim().toLowerCase();
+        const isMatch = normalized === presetVal || (presetVal && normalized.startsWith(presetVal.split(',')[0].replace(/['"]/g, '').trim().toLowerCase()));
+        btn.classList.toggle('active', isMatch);
+      });
+    }
+
+    function selectFontPreset(fontCss) {
+      const input = document.getElementById('custFontFamily');
+      if (input) input.value = fontCss;
+      const scaleInput = document.getElementById('custFontScale');
+      const monoInput = document.getElementById('custMonoFont');
+      applyTypography(fontCss, monoInput ? monoInput.value : DEFAULT_MONO_FONT, scaleInput ? scaleInput.value : 100);
+    }
+
+    function previewFontScale(val) {
+      const scaleNum = Math.min(125, Math.max(85, Number(val) || 100));
+      setText('fontScaleLabel', `${scaleNum}%`);
+      document.documentElement.style.setProperty('--font-scale', String(scaleNum / 100));
+    }
+
     function renderProfile() {
       applyAccentColor(profileData.accentHex || '#22c55e');
+      applyTypography(
+        profileData.fontFamily || DEFAULT_FONT_FAMILY,
+        profileData.monoFont || DEFAULT_MONO_FONT,
+        profileData.fontScale || 100
+      );
 
       document.title = `${profileData.portalTitle || 'بوابة المحاسبات الإدارية'} — ${profileData.brandName || 'Triggers'} / ${profileData.tag || 'TRG'} | ${profileData.displayName || ''}`;
 
@@ -1540,6 +1674,9 @@
             ...cloneData(INITIAL_PROFILE),
             ...parsedProfile,
             avatar: parsedProfile.avatar || ORIGINAL_AVATAR,
+            fontFamily: parsedProfile.fontFamily || DEFAULT_FONT_FAMILY,
+            monoFont: parsedProfile.monoFont || DEFAULT_MONO_FONT,
+            fontScale: Number(parsedProfile.fontScale) || 100,
             roles: Array.isArray(parsedProfile.roles) && parsedProfile.roles.length > 0
               ? parsedProfile.roles
               : cloneData(INITIAL_PROFILE.roles),
@@ -1886,6 +2023,12 @@
       document.getElementById('custPortalTitle').value = profileData.portalTitle || '';
       document.getElementById('custAvatar').value = profileData.avatar || ORIGINAL_AVATAR;
       document.getElementById('custAccentColor').value = profileData.accentHex || '#22c55e';
+      document.getElementById('custFontFamily').value = profileData.fontFamily || DEFAULT_FONT_FAMILY;
+      document.getElementById('custMonoFont').value = profileData.monoFont || DEFAULT_MONO_FONT;
+      const scaleVal = Number(profileData.fontScale) || 100;
+      document.getElementById('custFontScale').value = String(scaleVal);
+      setText('fontScaleLabel', `${scaleVal}%`);
+      highlightActiveFontPreset(profileData.fontFamily || DEFAULT_FONT_FAMILY);
 
       renderRolesEditorList(profileData.roles || []);
 
@@ -1896,6 +2039,7 @@
     function closeCustomizeModal() {
       const modal = document.getElementById('customizeModal');
       modal.classList.remove('open');
+      renderProfile();
     }
 
     function setAccentPreset(hex) {
@@ -1953,6 +2097,10 @@
         }))
         .filter(r => r.name !== '');
 
+      const fontFamily = document.getElementById('custFontFamily').value.trim() || DEFAULT_FONT_FAMILY;
+      const monoFont = document.getElementById('custMonoFont').value.trim() || DEFAULT_MONO_FONT;
+      const fontScale = Math.min(125, Math.max(85, Number(document.getElementById('custFontScale').value) || 100));
+
       profileData = {
         displayName: document.getElementById('custName').value.trim() || INITIAL_PROFILE.displayName,
         brandName: document.getElementById('custBrand').value.trim() || INITIAL_PROFILE.brandName,
@@ -1962,19 +2110,22 @@
         portalTitle: document.getElementById('custPortalTitle').value.trim() || INITIAL_PROFILE.portalTitle,
         avatar: document.getElementById('custAvatar').value.trim() || ORIGINAL_AVATAR,
         accentHex: document.getElementById('custAccentColor').value || '#22c55e',
+        fontFamily,
+        monoFont,
+        fontScale,
         roles,
       };
 
       persistProfile();
       closeCustomizeModal();
-      showToast('تم حفظ الهوية واللون والرتب', 'success');
+      showToast('تم حفظ الهوية واللون والخطوط والرتب', 'success');
     }
 
     function resetProfileDefaults() {
       profileData = cloneData(INITIAL_PROFILE);
       persistProfile();
       openCustomizeModal();
-      showToast('تمت استعادة الهوية واللون والرتب الافتراضية', 'success');
+      showToast('تمت استعادة الهوية واللون والخطوط والرتب الافتراضية', 'success');
     }
 
     function syncFormTypeOptions() {
