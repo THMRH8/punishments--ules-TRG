@@ -1,9 +1,14 @@
+<!--
+  © 2026 TG| ThMrH [250] — Triggers / TRG
+  جميع الحقوق محفوظة لـ TG| ThMrH [250]
+  تم إنشاء الموقع بواسطة Gemini
+-->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة المحاسبات الإدارية — Triggers / TRG | TG| ThMrH [250]</title>
+  <title>بوابة المحاسبات الإدارية — Triggers / TRG | TG| ThMrH [250] — جميع الحقوق محفوظة</title>
   <link rel="icon" type="image/webp" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
   <link rel="shortcut icon" type="image/webp" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
   <link rel="apple-touch-icon" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
@@ -1040,6 +1045,9 @@
   </style>
 </head>
 <body>
+  <div id="topCopyrightBar" style="background:#050806;border-bottom:1px solid var(--accent-border);color:var(--accent-300);font-size:12px;font-weight:800;padding:6px 16px;text-align:center">
+    <span id="topRightsText">© 2026 TG| ThMrH [250] — جميع الحقوق محفوظة</span> • <span id="topBuiltByText">تم إنشاء الموقع بواسطة Gemini</span>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -1246,8 +1254,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-inner" style="flex-wrap:wrap;gap:10px">
       <span id="footerBrand" class="accent-text" style="font-weight:800">Triggers / TRG • TG| ThMrH [250]</span>
+      <span id="footerRights" style="color:#f1f5f9;font-weight:800">© 2026 TG| ThMrH [250] — جميع الحقوق محفوظة • تم إنشاء الموقع بواسطة Gemini</span>
       <span>يتم حفظ الهوية واللون والخطوط والرتب والمخالفات تلقائياً في المتصفح</span>
     </div>
   </footer>
@@ -1266,6 +1275,10 @@
             <div>
               <label for="custName" class="field-label">الاسم المعروض</label>
               <input type="text" id="custName" required class="input-control" />
+            </div>
+            <div>
+              <label for="custOwner" class="field-label">صاحب الحقوق</label>
+              <input type="text" id="custOwner" required class="input-control" />
             </div>
             <div>
               <label for="custBrand" class="field-label">اسم المجتمع / البراند</label>
@@ -1439,6 +1452,7 @@
       code: '9u9y',
       roleBadge: '⚡ Triggers Management',
       portalTitle: '— بوابة المحاسبات الإدارية',
+      ownerName: 'TG| ThMrH [250]',
       avatar: ORIGINAL_AVATAR,
       accentHex: '#22c55e',
       fontFamily: DEFAULT_FONT_FAMILY,
@@ -1649,7 +1663,11 @@
       setText('heroCodeBadge', profileData.code || '');
       setText('heroDisplayName', profileData.displayName || '');
       setText('heroPortalTitle', profileData.portalTitle || '');
+      const ownerLabel = profileData.ownerName || profileData.displayName || 'TG| ThMrH [250]';
       setText('footerBrand', `${profileData.brandName || 'Triggers'} / ${profileData.tag || 'TRG'} • ${profileData.displayName || ''}`);
+      setText('footerRights', `© 2026 ${ownerLabel} — جميع الحقوق محفوظة • تم إنشاء الموقع بواسطة Gemini`);
+      setText('topRightsText', `© 2026 ${ownerLabel} — جميع الحقوق محفوظة`);
+      setText('topBuiltByText', 'تم إنشاء الموقع بواسطة Gemini');
 
       const roles = Array.isArray(profileData.roles) ? profileData.roles : [];
       setHtml('rolesContainer', roles.map(role => {
@@ -2016,6 +2034,7 @@
 
     function openCustomizeModal() {
       document.getElementById('custName').value = profileData.displayName || '';
+      document.getElementById('custOwner').value = profileData.ownerName || profileData.displayName || 'TG| ThMrH [250]';
       document.getElementById('custBrand').value = profileData.brandName || '';
       document.getElementById('custTag').value = profileData.tag || '';
       document.getElementById('custCode').value = profileData.code || '';
@@ -2103,6 +2122,7 @@
 
       profileData = {
         displayName: document.getElementById('custName').value.trim() || INITIAL_PROFILE.displayName,
+        ownerName: document.getElementById('custOwner').value.trim() || INITIAL_PROFILE.ownerName,
         brandName: document.getElementById('custBrand').value.trim() || INITIAL_PROFILE.brandName,
         tag: document.getElementById('custTag').value.trim() || INITIAL_PROFILE.tag,
         code: document.getElementById('custCode').value.trim(),
