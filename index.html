@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بوابة المحاسبات الإدارية — Triggers / TRG | TG| ThMrH [250] — جميع الحقوق محفوظة</title>
   <link rel="icon" type="image/webp" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
-  <link rel="shortcut icon" type="image/webp" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
+  <link rel="shortcut" type="image/webp" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
   <link rel="apple-touch-icon" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
 
   <link id="dynamicFontStylesheet" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" />
@@ -489,7 +489,7 @@
     }
 
     @media (min-width: 768px) {
-      .alerts-grid { grid-template-columns: repeat(3, 1fr); }
+      .alerts-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .alert-card {
@@ -1155,7 +1155,7 @@
             <div class="stat-label">فايت ار بي</div>
           </div>
           <div class="stat-box">
-            <div id="liveMute" class="stat-num font-mono" style="color:#fcd34d">16</div>
+            <div id="liveMute" class="stat-num font-mono" style="color:#fcd34d">14</div>
             <div class="stat-label">تشمل ميوت</div>
           </div>
         </div>
@@ -1175,6 +1175,14 @@
       <div class="alert-card">
         <span class="alert-icon accent-pill">!</span>
         <p class="alert-text">أي مخالفة غير مذكورة تُرفع لمسؤولي الباند قبل محاسبة اللاعب.</p>
+      </div>
+      <div class="alert-card">
+        <span class="alert-icon accent-pill">!</span>
+        <p class="alert-text">تحديث القذف ودخول الأعراض: باند من أسبوع إلى شهر كحد أقصى (تقدير المسؤولين فقط) مع مراجعة مسؤول الباند أو سوبر فايزر فما فوق، وسب الإداري (قذف أو دخول أعراض) باند نهائي بنفس المراجعة.</p>
+      </div>
+      <div class="alert-card" style="grid-column: 1 / -1;">
+        <span class="alert-icon accent-pill">!</span>
+        <p class="alert-text">غير ذلك يُمنع الباند وتُستكمل المحاسبات الباقية بالسجن؛ وأي باند بدون مراجعة الباند منجر ومسؤولينهم — وكتابة اسم المسؤول المانح للإذن قبل الباند (والإذن فقط من مسؤول الباند أو سوبر فايزر فما فوق) — يعرّضك للمحاسبة بشكل مباشر.</p>
       </div>
     </section>
 
@@ -1223,10 +1231,10 @@
             قوانين السيرفر (<span id="tabCountGeneral">36</span>)
           </button>
           <button type="button" data-tab="mute" onclick="selectTab('mute')" class="tab-btn tab-btn-inactive">
-            تشمل ميوت (<span id="tabCountMute">16</span>)
+            تشمل ميوت (<span id="tabCountMute">14</span>)
           </button>
           <button type="button" data-tab="jail_only" onclick="selectTab('jail_only')" class="tab-btn tab-btn-inactive">
-            سجن فقط (<span id="tabCountJailOnly">19</span>)
+            سجن فقط (<span id="tabCountJailOnly">21</span>)
           </button>
           <button type="button" data-tab="fight" onclick="selectTab('fight')" class="tab-btn tab-btn-inactive">
             فايت ار بي (<span id="tabCountFight">8</span>)
@@ -1444,6 +1452,8 @@
     const DEFAULT_FONT_FAMILY = "'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif";
     const DEFAULT_MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
+    const QADHF_AND_AARAD_NOTE = "باند لمده اسبوع توصل الى شهر كحد اقصى ( تقدير من قبل مسؤولين فقط ) + مراجعه مسؤول الباند قبل الباند او سوبر فايزر فما فوق | سب الاداري سواء قذف او دخول بالاعراض: باند لمده نهائي + مراجعه مسؤول الباند قبل الباند او سوبر فايزر فما فوق | غير ذلك يمنع الباند ويتم استكمال المحاسبات الباقيه بالسجن + قبل الباند تكتب من اسم المسؤول اللي عطاك الاذن (والاذن فقط من مسؤول الباند او سوبر فايزر فما فوق)";
+
     const INITIAL_PROFILE = {
       displayName: 'TG| ThMrH [250]',
       brandName: 'Triggers',
@@ -1502,9 +1512,9 @@
       { id: 10, title: "تشغيل اغاني", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده اسبوع صوتي", note: "60 دقيقه كذلك ميوت" },
       { id: 24, title: "تشفير", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده ثلاث ايام سواء كان شات او صوتي", note: "" },
       { id: 5, title: "السب - الإهانة", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده اسبوع سواء كان السب شات او صوتي", note: "" },
-      { id: 14, title: "قذف في شات", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت شات كذالك صوتي لمده اسبوع مع مده السجن في روم السجن", note: "" },
-      { id: 15, title: "قذف", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت شات كذالك صوتي لمده اسبوع", note: "" },
-      { id: 16, title: "دخول الاعراض", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت شات كذالك صوتي لمده اسبوع", note: "" },
+      { id: 14, title: "قذف في شات", category: "general", punishmentType: "escalate", minutes: 0, mute: "", note: QADHF_AND_AARAD_NOTE },
+      { id: 15, title: "قذف", category: "general", punishmentType: "escalate", minutes: 0, mute: "", note: QADHF_AND_AARAD_NOTE },
+      { id: 16, title: "دخول الاعراض", category: "general", punishmentType: "escalate", minutes: 0, mute: "", note: QADHF_AND_AARAD_NOTE },
       { id: 6, title: "العنصريه", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده اسبوع سواء كان شات او صوتي", note: "بعض الحالات تستثنى و يتم رفع موضوعه للباند منجر في حال كنت تشوف الحاله تستثنى و تشوفه ما يستاهل سجن" },
       { id: 38, title: "سبيد بوست ( الفايت اربي )", category: "fight", punishmentType: "fight_ban", minutes: 60, mute: "", note: "باند فايت اربي" },
       { id: 39, title: "قتل قبل المدة المحددة", category: "fight", punishmentType: "fight_ban", minutes: 60, mute: "", note: "باند فايت اربي" },
@@ -1520,8 +1530,8 @@
       { id: 23, title: "سب دوله", category: "general", punishmentType: "escalate", minutes: 0, mute: "", note: "يتحول إلى مسؤولين ألباند" },
     ];
 
-    const RULES_STORAGE_KEY = 'trg_thmrh_punishments_rules_v10';
-    const PROFILE_STORAGE_KEY = 'trg_thmrh_profile_v10';
+    const RULES_STORAGE_KEY = 'trg_thmrh_punishments_rules_v11';
+    const PROFILE_STORAGE_KEY = 'trg_thmrh_profile_v11';
     const memoryStore = {};
 
     function cloneData(obj) {
@@ -1825,10 +1835,15 @@
 
     function getPunishmentDetails(rule) {
       if (rule.punishmentType === 'escalate') {
+        const isQadhfOrAarad = [14, 15, 16].includes(Number(rule.id)) ||
+          /قذف|اعراض|أعراض/.test(String(rule.title || ''));
+        const badgeLabel = isQadhfOrAarad
+          ? '🚨 باند أسبوع إلى شهر (تقدير المسؤولين فقط)'
+          : '🚨 تحويل لمسؤولي الباند';
         return {
-          mainBadge: '🚨 تحويل لمسؤولي الباند',
-          durationText: 'تحويل لمسؤولي الباند',
-          durationNumber: 'تحويل لمسؤولي الباند',
+          mainBadge: badgeLabel,
+          durationText: badgeLabel,
+          durationNumber: badgeLabel,
           badgeClass: 'badge-escalate',
         };
       }
